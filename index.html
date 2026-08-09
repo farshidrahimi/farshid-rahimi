@@ -1,38 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Farshid Rahimi — DevOps & SRE</title>
-  <link rel="stylesheet" href="/assets/style.css">
-  <meta name="description" content="Farshid Rahimi — DevOps Engineer / Site Reliability Engineer">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="Farshid Rahimi — Software Engineer · Senior DevOps" />
+  <title>Farshid Rahimi — Software Engineer · Senior DevOps</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="site">
-    <section class="card">
-      <div class="photo-wrap">
-        <img src="/assets/photo.jpg" alt="Farshid Rahimi" class="photo" onerror="this.style.opacity=0.6;this.nextElementSibling.style.display='block'">
-        <div class="photo-fallback">Add your photo at assets/photo.jpg</div>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Farshid Rahimi home">FR</a>
+      <nav aria-label="Profile links">
+        <a href="mailto:farshid.rahimi77@gmail.com">Email</a>
+        <a href="https://github.com/farshidrahimi" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/farshid-rahimi-358459195" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p>Software Engineer · Senior DevOps</p>
+        </div>
+
+        <h1><span>Farshid</span><span>Rahimi</span></h1>
+        <p class="intro">Building reliable software, infrastructure and delivery systems.</p>
       </div>
-      <div class="content">
-        <h1 class="name">Farshid Rahimi</h1>
-        <p class="titles">DevOps Engineer / Site Reliability Engineer</p>
 
-        <section class="about">
-          <h2>About</h2>
-          <p>I'm a results-driven DevOps & Site Reliability Engineer with experience building scalable, resilient systems and improving deployment velocity. I focus on automation, observability, and reliability engineering — leveraging CI/CD, infrastructure as code, and cloud-native practices to solve operational challenges and deliver stable production services.</p>
-        </section>
+      <aside class="profile-card" aria-label="Technical profile">
+        <div class="card-head">
+          <span>Technical profile</span>
+          <span class="monogram">FR</span>
+        </div>
 
-        <section class="contact">
-          <h2>Contact</h2>
-          <p class="contact-item">Phone: <a href="tel:+989122708026">09122708026</a></p>
-        </section>
+        <div class="signal" aria-hidden="true"><i></i></div>
 
-        <footer class="footer">
-          <small>Designed with a modern dark theme — editable. Place your photo at assets/photo.jpg to replace the placeholder.</small>
-        </footer>
-      </div>
+        <div class="facts">
+          <div>
+            <span class="label">Focus</span>
+            <strong>DevOps & Platform</strong>
+          </div>
+          <div>
+            <span class="label">Core</span>
+            <strong>Cloud · Linux · CI/CD</strong>
+          </div>
+          <div>
+            <span class="label">Background</span>
+            <strong>Systems & Networking</strong>
+          </div>
+        </div>
+      </aside>
     </section>
+
+    <section class="stack" aria-label="Technical stack">
+      <span>Automation</span>
+      <span>Infrastructure</span>
+      <span>Reliability</span>
+      <span>Observability</span>
+      <span>Containers</span>
+      <span>Networking</span>
+    </section>
+
+    <footer>
+      <a href="mailto:farshid.rahimi77@gmail.com">farshid.rahimi77@gmail.com <span aria-hidden="true">↗</span></a>
+      <span>Software · Systems · Operations</span>
+    </footer>
   </main>
 </body>
 </html>
