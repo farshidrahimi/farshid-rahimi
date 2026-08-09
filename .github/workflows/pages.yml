@@ -1,26 +1,60 @@
-name: Deploy static content to GitHub Pages
+name: Build and deploy GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 permissions:
-  contents: read
   pages: write
   id-token: write
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v3
-      - name: Upload artifact for Pages (use supported upload-artifact v4)
-        uses: actions/upload-artifact@v4
+
+      - name: Determine build strategy
+        run: |
+          if [ -d docs ]; then
+            echo "OUTPUT_DIR=docs" >> $GITHUB_ENV
+            echo "SKIP_BUILD=true" >> $GITHUB_ENV
+          elif [ -f package.json ]; then
+            echo "OUTPUT_DIR=build" >> $GITHUB_ENV
+            echo "SKIP_BUILD=false" >> $GITHUB_ENV
+          else
+            # default to public if nothing detected
+            echo "OUTPUT_DIR=public" >> $GITHUB_ENV
+            echo "SKIP_BUILD=true" >> $GITHUB_ENV
+          fi
+
+      - name: Setup Node (only if building with npm)
+        if: env.SKIP_BUILD == 'false'
+        uses: actions/setup-node@v4
         with:
-          name: pages
-          path: .
+          node-version: '18'
+
+      - name: Install dependencies (only if building with npm)
+        if: env.SKIP_BUILD == 'false'
+        run: npm ci
+
+      - name: Build (only if building with npm)
+        if: env.SKIP_BUILD == 'false'
+        run: npm run build
+
+      - name: List build output (for debug)
+        run: |
+          echo "OUTPUT_DIR=${OUTPUT_DIR}"
+          ls -la "${OUTPUT_DIR}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: ${{ env.OUTPUT_DIR }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v1
